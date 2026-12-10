@@ -70,17 +70,6 @@
     },
     {
       "customType": "regex",
-      "description": "Track Forgejo-style action pins (uses: https://github.com/owner/repo@ref)",
-      "managerFilePatterns": [
-        "/(^|/)\\.forgejo/workflows/[^/]+\\.ya?ml$/"
-      ],
-      "matchStrings": [
-        "uses:\\s*https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+)@(?<currentValue>[\\w.+-]+)"
-      ],
-      "datasourceTemplate": "github-tags"
-    },
-    {
-      "customType": "regex",
       "description": "Track container images launched via `docker run` in workflows",
       "managerFilePatterns": [
         "/(^|/)\\.(github|forgejo)/workflows/[^/]+\\.ya?ml$/"
@@ -142,23 +131,6 @@
       "labels": [
         "dependencies",
         "github-actions"
-      ],
-      "automerge": true,
-      "platformAutomerge": true,
-      "groupName": "github actions"
-    },
-    {
-      "description": "Forgejo action pins (custom manager)",
-      "matchDatasources": [
-        "github-tags"
-      ],
-      "matchFileNames": [
-        ".forgejo/workflows/**"
-      ],
-      "labels": [
-        "dependencies",
-        "github-actions",
-        "forgejo"
       ],
       "automerge": true,
       "platformAutomerge": true,
